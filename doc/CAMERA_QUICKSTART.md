@@ -238,8 +238,8 @@ _, buffer = cv2.imencode('.jpg', frame, [cv2.IMWRITE_JPEG_QUALITY, 70])
 ### 查看实时日志
 
 ```bash
-# 后端日志
-tail -f logs/backend.log
+# 后端日志（每天一个文件）
+tail -f "logs/backend-$(date +%F).log"
 
 # 前端日志
 # 浏览器开发者工具 -> Console

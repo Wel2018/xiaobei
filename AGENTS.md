@@ -9,7 +9,7 @@ xiaobei/                        # root = orchestrator
 ├── AGENTS.md                   # ← this file
 ├── boot_items.yaml              # config-driven multi-service launcher
 ├── parse_config.py              # reads boot_items.yaml, emits launch list
-├── run-all-terminals.sh / .bat  # one-click start all services
+├── run.sh                      # one-click toggle: start if no service port is up, close otherwise
 ├── release.sh                   # tars xiaobei-backend + ext + frontend
 ├── updater.sh                   # extracts release tar, swaps sub-projects
 ├── xiaobei-backend/             # FastAPI, Python 3.11+, port 8000
@@ -22,7 +22,7 @@ xiaobei/                        # root = orchestrator
 
 ## Boot system
 
-- `run-all-terminals.sh` / `.bat` reads `boot_items.yaml`, uses `parse_config.py` to produce a launch list.
+- `run.sh` detects service ports: if any is up (including partial runs), it runs the close flow; otherwise it reads `boot_items.yaml` via `parse_config.py` and starts all services. Optional args: `auto|run|close`.
 - Each line: `module|script|wait_time|status`.
 - `status: skip` skips the module entirely. Per-script skip: `{script_name: skip}`.
 - Each sub-project exposes `run.sh` (Linux) and `run.bat` (Windows).

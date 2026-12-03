@@ -5,6 +5,9 @@
 用法: python parse_config.py <config_file> <output_file>
 输出格式: module|script|wait_time|status (每行一个启动项)
 """
+from xiaobei_logging import get_logger
+logger = get_logger(__name__)
+
 
 import sys
 import os
@@ -12,7 +15,7 @@ import os
 try:
     import yaml
 except ImportError:
-    print("[ERROR] 需要安装 PyYAML: pip install pyyaml", file=sys.stderr)
+    logger.info("[ERROR] 需要安装 PyYAML: pip install pyyaml", file=sys.stderr)
     sys.exit(1)
 
 
@@ -32,12 +35,12 @@ def parse_config(config_file, output_file):
         with open(config_file, 'r', encoding='utf-8') as f:
             config = yaml.safe_load(f)
     except Exception as e:
-        print(f"[ERROR] 解析 YAML 失败: {e}", file=sys.stderr)
+        logger.info(f"[ERROR] 解析 YAML 失败: {e}", file=sys.stderr)
         sys.exit(1)
     
     items = config.get('items', [])
     if not items:
-        print("[WARN] 配置文件中没有定义启动项", file=sys.stderr)
+        logger.info("[WARN] 配置文件中没有定义启动项", file=sys.stderr)
         # 创建空文件
         with open(output_file, 'w', encoding='utf-8') as f:
             pass
@@ -77,7 +80,7 @@ def parse_config(config_file, output_file):
                                 try:
                                     wait_time = parse_wait_time(wait_str)
                                 except ValueError:
-                                    print(f"[WARN] 无效的等待时间格式: {wait_str}，使用默认值 1s", 
+                                    logger.info(f"[WARN] 无效的等待时间格式: {wait_str}，使用默认值 1s",
                                           file=sys.stderr)
                             
                             launch_commands.append(f"{module_name}|{script}|{wait_time}|run")
@@ -104,22 +107,22 @@ def parse_config(config_file, output_file):
         with open(output_file, 'w', encoding='utf-8') as f:
             for cmd in launch_commands:
                 f.write(cmd + '\n')
-        print(f"[INFO] 已生成 {len(launch_commands)} 个启动项")
+        logger.info(f"[INFO] 已生成 {len(launch_commands)} 个启动项")
     except Exception as e:
-        print(f"[ERROR] 写入输出文件失败: {e}", file=sys.stderr)
+        logger.info(f"[ERROR] 写入输出文件失败: {e}", file=sys.stderr)
         sys.exit(1)
 
 
 def main():
     if len(sys.argv) != 3:
-        print("用法: python parse_config.py <config_file> <output_file>", file=sys.stderr)
+        logger.info("用法: python parse_config.py <config_file> <output_file>", file=sys.stderr)
         sys.exit(1)
     
     config_file = sys.argv[1]
     output_file = sys.argv[2]
     
     if not os.path.exists(config_file):
-        print(f"[ERROR] 配置文件不存在: {config_file}", file=sys.stderr)
+        logger.info(f"[ERROR] 配置文件不存在: {config_file}", file=sys.stderr)
         sys.exit(1)
     
     parse_config(config_file, output_file)

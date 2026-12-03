@@ -125,9 +125,10 @@ xiaobei/                      # 护士站巡检控制系统
 > 已支持一键启动脚本
 
 ```bash
-bash run-all-terminals.sh
-# or
-.\run-all-terminals.bat
+bash run.sh
+# 强制启动 / 强制关闭
+bash run.sh run
+bash run.sh close
 ```
 
 在 [`boot_items.yaml`](boot_items.yaml) 可以自定义启动行为。

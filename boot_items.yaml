@@ -8,8 +8,10 @@ items:
   # waiting
   - xiaobei-wait:
       # status: skip
+      # 先等待 192.168.0.2 可 Ping 通，再等待 http://192.168.0.2:1448/index.html 可用
+      # 两个阶段共享总超时，上限 360s；可用 PING_TARGET / WAIT_URL / WAIT_INTERVAL / WAIT_TIMEOUT 覆盖
       scripts:
-        - run, 30s
+        - run, 0s
 
   # 后端服务
   - xiaobei-backend:
@@ -26,7 +28,7 @@ items:
       scripts:
         - run_ms, 3s  # mediamtx 服务
         - run, 3s    # xiaobei-ext 服务
-        # - run_fall_detector: 3s   # 跌倒监测服务
+        - run_fall_detector, 3s  # 跌倒监测服务（默认启动但不推理，网页端开启后推理）
 
   # 机械臂服务
   - xiaobei-arm:
